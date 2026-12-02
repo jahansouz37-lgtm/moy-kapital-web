@@ -306,6 +306,25 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
 @media(prefers-reduced-motion:reduce){.nav-indicator{transition:none}.nav-indicator.moving::after{animation:none}}
 
 
+/* Calm, readable surfaces keep attention on the figures. */
+body{background:var(--bg)}
+.card,.panel{background:var(--surface);border-color:var(--line);box-shadow:none}
+.card.main-card{background:#123d37;border-color:#285a50}
+.card.main-card::after{display:none}
+:root[data-theme=light] .card.main-card{background:#e5f4ed;border-color:#c5e1d5;color:var(--text)}
+:root[data-theme=light] .main-card .metric-head,:root[data-theme=light] .main-card .metric-caption{color:var(--muted)}
+:root[data-theme=light] .main-card .metric-icon{background:#d4ede1;color:var(--accent)}
+.year-panel{background:var(--surface-2);border-color:var(--line)}
+.year-tile{background:var(--surface);border-color:var(--line)}
+.year-tile.selected{background:#174a40;border-color:var(--accent)}
+:root[data-theme=light] .year-tile.selected{background:#e0f4eb}
+#openPanel .item,#alertsPanel{background:var(--surface-2)}
+.eyebrow{letter-spacing:.1em}
+h1{letter-spacing:-.04em}
+.panel,.card{border-radius:16px}
+.year-panel,.data-footer,.calendar-detail{border-radius:13px}
+.cal-date.subscription-only .day-dot,.cal-date .day-dot.sub-dot{background:#75a7ff}
+
 </style></head><body>
 <div class="shell">
 <aside class="sidebar" aria-label="Навигация">
@@ -318,12 +337,13 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
   <a class="active" href="#overview"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Обзор</span></a>
   <a href="#creditsPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 15h2"/></svg><span>Кредиты</span></a>
   <a href="#openPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2-6M3 3v6h6"/><path d="M9 12h6"/></svg><span>Без срока</span></a>
+  <a href="#subscriptionsPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M7 10h10M7 14h6"/></svg><span>Подписки</span></a>
   <a href="#calendarPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg><span>Календарь</span></a>
   <a href="#paymentsPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18M8 15h4"/></svg><span>Платежи</span></a>
   <a href="#forecastPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-6"/></svg><span>Прогноз</span></a>
   <a href="#backupPanel"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg><span>Данные</span></a>
  </nav>
- <div class="side-bottom"><div><span class="status-dot"></span><strong>Данные только у тебя</strong></div><p>Записи остаются в этом браузере. Для переноса используй резервную копию.</p></div>
+ <div class="side-bottom"><div><span class="status-dot"></span><strong>Данные только у тебя</strong></div><p>Для переноса сохрани резервную копию.</p></div>
 </aside>
 <main class="content" id="overview">
  <div class="topbar">
@@ -331,8 +351,8 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
   <div class="top-actions"><span class="tiny-badge"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span>Локальный режим</span></span><button id="themeToggle" title="Переключить тему" aria-label="Переключить цветовую тему">☀</button></div>
  </div>
  <header class="hero">
-  <div><div class="eyebrow" id="todayText">Личный финансовый обзор</div><h1>Все платежи.<br><span>Один порядок.</span></h1><p class="hero-description">Отдельный график обязательных платежей и бессрочные долги без дат. Всё под контролем.</p></div>
-  <button class="primary" id="add"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Добавить долг / платёж</button>
+  <div><div class="eyebrow" id="todayText">Личный финансовый обзор</div><h1>Мои <span>финансы</span></h1><p class="hero-description">Платежи, долги и даты — в одном месте.</p></div>
+  <button class="primary" id="add"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg> Добавить платёж или долг</button>
  </header>
  <section class="cards" aria-label="Главные показатели">
   <div class="card main-card"><div class="metric-head"><span>Общий остаток долгов</span><span class="metric-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 15h2"/></svg></span></div><strong id="total">0 ₽</strong><span class="metric-caption">Ежемесячные и бессрочные долги вместе</span></div>
@@ -342,23 +362,24 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
  </section>
  <div class="dashboard-grid">
 <section class="panel calendar-panel" id="calendarPanel">
-<div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><div><h2>Календарь платежей</h2><p class="panel-sub">Обзор 12 месяцев и детальный календарь с платежами по дням.</p></div></div>
+<div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="1.8" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/></svg></span><div><h2>Календарь платежей</h2><p class="panel-sub">Платежи по месяцам и дням.</p></div></div>
 <div class="calendar-nav"><button id="calBack" aria-label="Предыдущий месяц">‹</button><strong id="calMonth"></strong><button id="calForward" aria-label="Следующий месяц">›</button><button id="calNow">Сегодня</button></div></div>
 <div class="year-panel">
-<div class="year-heading"><div><span class="year-label">ГОДОВОЙ ОБЗОР</span><h3>Календарь по месяцам</h3><p>Выбери месяц — ниже появятся его платежи по датам.</p></div>
+<div class="year-heading"><div><span class="year-label">ГОДОВОЙ ОБЗОР</span><h3>Календарь по месяцам</h3><p>Суммы относятся к долгам; подписки показаны отдельно.</p></div>
 <div class="year-controls"><button type="button" id="yearBack" aria-label="Предыдущий год">‹</button><strong id="yearLabel" aria-live="polite"></strong><button type="button" id="yearForward" aria-label="Следующий год">›</button><button type="button" id="yearNow">Этот год</button></div></div>
 <div class="year-tiles" id="yearTiles" aria-label="Месяцы года"></div>
 </div><div class="month-divider"><span>Календарь по дням</span></div>
-<div class="calendar-legend">🟢 Оплачено　 🟡 Скоро　 🔴 Дата прошла</div>
+<div class="calendar-legend">🟢 Оплачено　 🟡 Скоро　 🔴 Дата прошла　 🔵 Подписка (план)</div>
 <div class="calendar-weekdays"><span>Пн</span><span>Вт</span><span>Ср</span><span>Чт</span><span>Пт</span><span>Сб</span><span>Вс</span></div>
 <div id="calCells" class="calendar-cells"></div>
 <div class="calendar-under"><div id="calDayDetails" class="calendar-detail"></div><div id="calMonthStats" class="calendar-detail"></div></div></section>
   <section class="panel" id="alertsPanel" hidden><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.5 2.2 17.6a2 2 0 0 0 1.7 3h16.2a2 2 0 0 0 1.7-3L13.7 3.5a2 2 0 0 0-3.4 0Z"/><path d="M12 9v4M12 17h.01"/></svg></span><div><h2>Требуют внимания</h2><p class="panel-sub">Сроки ближайших платежей и даты без отметки об оплате</p></div></div></div><div id="alerts"></div><p class="note" style="margin:12px 0 0">Статусы основаны на твоих отметках, а не на информации банков.</p></section>
-  <section class="panel" id="creditsPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 15h2"/></svg></span><div><h2>Ежемесячные</h2><p class="panel-sub">Ежемесячные, переменные и карточные платежи</p></div></div><span class="count-bubble" id="count">0</span></div><div class="stack" id="credits"></div></section>
-  <section class="panel" id="openPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon" aria-hidden="true">∞</span><div><h2>Без срока погашения</h2><p class="panel-sub">Погашай в удобное время, частями или целиком</p></div></div><span class="count-bubble" id="openCount">0</span></div><div class="stack" id="openCredits"></div></section>
-  <section class="panel" id="paymentsPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span><div><h2>График платежей</h2><p class="panel-sub">Даты обязательных платежей, льготных целей и прогнозов</p></div></div><select id="month" aria-label="Выберите месяц"></select></div><div class="stack" id="schedule"></div><div id="monthStats" style="margin-top:18px"></div></section>
-  <section class="panel" id="forecastPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-6"/></svg></span><div><h2>Прогноз на полгода</h2><p class="panel-sub">Только обязательные суммы без льготных целей и прогнозов</p></div></div></div><div id="forecast"></div><p class="note" style="margin:10px 0 0">Прогноз строится из введённых сумм. Фактические платежи и проценты проверяй в банке.</p></section>
-  <section class="panel" id="backupPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 13h4"/></svg></span><div><h2>Календарь и резервные копии</h2><p class="panel-sub">Переноси данные и сохраняй напоминания в календарь</p></div></div></div><div class="toolbar"><button id="calendarExport" title="Скачать календарь с напоминаниями за 3 дня и за 1 день">Экспорт календаря .ics</button><button id="export">Скачать копию .json</button><button id="import">Восстановить из файла</button><input class="sr" type="file" accept="application/json,.json" id="file"></div><div class="data-footer"><p class="note">Данные хранятся только в этом браузере. При удалении данных сайта они могут исчезнуть — сохраняй JSON-копию. Календарный файл содержит названия и суммы платежей; не публикуй его.</p></div></section>
+  <section class="panel" id="creditsPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="15" rx="3"/><path d="M3 9h18M16 15h2"/></svg></span><div><h2>Платежи по графику</h2><p class="panel-sub">Ежемесячные, индивидуальные и карточные</p></div></div><span class="count-bubble" id="count">0</span></div><div class="stack" id="credits"></div></section>
+  <section class="panel" id="openPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon" aria-hidden="true">∞</span><div><h2>Без срока погашения</h2><p class="panel-sub">Можно погашать частями или целиком</p></div></div><span class="count-bubble" id="openCount">0</span></div><div class="stack" id="openCredits"></div></section>
+  <section class="panel" id="subscriptionsPanel" style="grid-column:1/-1"><div class="panel-head"><div class="panel-heading"><span class="section-icon" aria-hidden="true">↻</span><div><h2>Подписки</h2><p class="panel-sub">Планируемые списания отдельно от кредитов и долгов.</p></div></div><button class="primary" id="subscriptionAdd" type="button">Добавить подписку</button></div><div class="stack" id="subscriptions"></div><p class="note" style="margin:14px 0 0">Даты расчётные: сайт не подключён к сервисам и не подтверждает списание.</p></section>
+  <section class="panel" id="paymentsPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 8h6M9 12h6"/></svg></span><div><h2>График платежей</h2><p class="panel-sub">Обязательные платежи, льготные цели и прогнозы</p></div></div><select id="month" aria-label="Выберите месяц"></select></div><div class="stack" id="schedule"></div><div id="monthStats" style="margin-top:18px"></div></section>
+  <section class="panel" id="forecastPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 2 5-6"/></svg></span><div><h2>Прогноз на полгода</h2><p class="panel-sub">Обязательные платежи без льготных целей и прогнозов</p></div></div></div><div id="forecast"></div><p class="note" style="margin:10px 0 0">Прогноз строится из введённых сумм. Фактические платежи и проценты проверяй в банке.</p></section>
+  <section class="panel" id="backupPanel"><div class="panel-head"><div class="panel-heading"><span class="section-icon"><svg viewBox="0 0 24 24" width="20" height="20" stroke-width="1.8" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="4" rx="1"/><path d="M5 8v12h14V8M10 13h4"/></svg></span><div><h2>Календарь и резервные копии</h2><p class="panel-sub">Резервные копии и напоминания</p></div></div></div><div class="toolbar"><button id="calendarExport" title="Скачать календарь с напоминаниями за 3 дня и за 1 день">Экспорт календаря .ics</button><button id="export">Скачать копию .json</button><button id="import">Восстановить из файла</button><input class="sr" type="file" accept="application/json,.json" id="file"></div><div class="data-footer"><p class="note">Данные хранятся только в этом браузере. При удалении данных сайта они могут исчезнуть — сохраняй JSON-копию. Календарный файл содержит названия и суммы платежей; не публикуй его.</p></div></section>
  </div>
  <footer class="footer"><p class="note">Мои финансы · Личный учёт без подключения к банкам</p><p class="note">Не вводи номера карт, пароли и другую секретную информацию.</p></footer>
 </main></div>
@@ -384,6 +405,14 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
 <p class="note">Операция уменьшит остаток долга и появится в истории. Она не создаёт банковский перевод.</p>
 <menu><button type="button" id="repaymentCancel">Отмена</button><button class="primary" type="submit">Записать платёж</button></menu>
 </form></dialog>
+<dialog id="subscriptionDialog"><form id="subscriptionForm">
+<h2 id="subscriptionTitle">Добавить подписку</h2><input type="hidden" name="id">
+<label>Название<input name="name" maxlength="80" required placeholder="Например, музыка"></label>
+<label>Стоимость, ₽<input name="amount" type="number" min="0.01" max="100000000000" step="0.01" required></label>
+<label>Дата списания<input name="date" type="date" required></label>
+<label>Период<select name="interval"><option value="monthly">Каждый месяц</option><option value="yearly">Каждый год</option></select></label>
+<p class="note">Если месяца нет нужного числа, планируется последний день месяца. Списание не выполняется автоматически.</p>
+<menu><button type="button" id="subscriptionCancel">Отмена</button><button class="primary" type="submit">Сохранить</button></menu></form></dialog>
 <script>
 (function app(){
  "use strict";
@@ -433,16 +462,23 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
   if(!p||typeof p.id!=="string"||!/^[-\w]{1,80}$/.test(p.id)||rids.has(p.id)||!ids.has(p.creditId)||!Number.isFinite(p.amount)||p.amount<=0||p.amount>1e11||!validDate(p.date))throw Error("Некорректная история погашений");
   rids.add(p.id);return {id:p.id,creditId:p.creditId,amount:p.amount,date:p.date};
  });
- return {credits,paid,repayments};
+ const sourceSubscriptions=raw.subscriptions??[];
+ if(!Array.isArray(sourceSubscriptions)||sourceSubscriptions.length>1000)throw Error("Некорректный список подписок");
+ const subscriptionIds=new Set();
+ const subscriptions=sourceSubscriptions.map(s=>{
+  if(!s||typeof s.id!=="string"||!/^[-\w]{1,80}$/.test(s.id)||subscriptionIds.has(s.id)||typeof s.name!=="string"||!s.name.trim()||s.name.length>80||!Number.isFinite(s.amount)||s.amount<=0||s.amount>1e11||!validDate(s.date)||!["monthly","yearly"].includes(s.interval))throw Error("Некорректные данные подписки");
+  subscriptionIds.add(s.id);return {id:s.id,name:s.name.trim(),amount:s.amount,date:s.date,interval:s.interval};
+ });
+ return {credits,paid,repayments,subscriptions};
 }
  let data;
  let storageError=false;
  try {
    const stored=localStorage.getItem(KEY);
-   data=stored?validate(JSON.parse(stored)):{credits:[],paid:{},repayments:[]};
+   data=stored?validate(JSON.parse(stored)):{credits:[],paid:{},repayments:[],subscriptions:[]};
  } catch(err) {
    storageError=true;
-   data={credits:[],paid:{},repayments:[]};
+   data={credits:[],paid:{},repayments:[],subscriptions:[]};
    console.error("Ошибка чтения хранилища",err);
    setTimeout(()=>alert("Не удалось прочитать сохранённые данные. Чтобы не повредить старые записи, сохранение отключено.\nПричина: "+err.message),0);
  }
@@ -485,11 +521,73 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
   }
   return rows.sort((a,b)=>a.d-b.d||a.c.name.localeCompare(b.c.name));
  };
+ // Calculate each occurrence from the original date, so short months never shift the schedule.
+ function subscriptionOccurrence(s,y,m){
+   const [startY,startM,startDay]=s.date.split("-").map(Number);
+   if(y<startY||(y===startY&&m<startM-1)||(s.interval==="yearly"&&m!==startM-1))return null;
+   return new Date(y,m,Math.min(startDay,new Date(y,m+1,0).getDate()),12);
+ }
+ function subscriptionRows(y,m){
+  const rows=[];
+  for(const s of data.subscriptions){
+   const d=subscriptionOccurrence(s,y,m);
+   if(d)rows.push({c:s,d,amount:s.amount,kind:"subscription",key:"subscription:"+s.id+":"+localDate(d)});
+  }
+  return rows.sort((a,b)=>a.d-b.d||a.c.name.localeCompare(b.c.name));
+ }
+ const calendarRows=(y,m)=>[...monthRows(y,m),...subscriptionRows(y,m)].sort((a,b)=>a.d-b.d||a.c.name.localeCompare(b.c.name));
  const obligated=r=>r.kind==="payment";
  const sumRequired=rows=>rows.filter(obligated).reduce((s,r)=>s+r.amount,0);
  const sumMarked=rows=>sumRequired(rows.filter(r=>data.paid[r.key]));
   const dayDiff=(a,b)=>Math.round((Date.UTC(a.getFullYear(),a.getMonth(),a.getDate())-Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()))/86400000);
  const currentMonth=()=>{const d=today();return [d.getFullYear(),d.getMonth()]};
+ const subscriptionDialog=$("subscriptionDialog"),subscriptionForm=$("subscriptionForm");
+ function editSubscription(s){
+  subscriptionForm.reset();
+  subscriptionForm.elements.id.value=s?.id||"";
+  subscriptionForm.elements.name.value=s?.name||"";
+  subscriptionForm.elements.amount.value=s?.amount??"";
+  subscriptionForm.elements.date.value=s?.date||localDate(today());
+  subscriptionForm.elements.interval.value=s?.interval||"monthly";
+  $("subscriptionTitle").textContent=s?"Изменить подписку":"Добавить подписку";
+  subscriptionDialog.showModal();
+ }
+ $("subscriptionAdd").onclick=()=>editSubscription(null);
+ $("subscriptionCancel").onclick=()=>subscriptionDialog.close();
+ subscriptionForm.onsubmit=e=>{
+  e.preventDefault();const f=e.currentTarget;
+  const s={id:f.elements.id.value||("s"+Date.now().toString(36)+Math.random().toString(36).slice(2,9)),name:f.elements.name.value.trim(),amount:Number(f.elements.amount.value),date:f.elements.date.value,interval:f.elements.interval.value};
+  try{validate({credits:[],paid:{},subscriptions:[s]})}catch(err){alert(err.message);return}
+  const previous=JSON.stringify(data),i=data.subscriptions.findIndex(item=>item.id===s.id);
+  if(i<0&&data.subscriptions.length>=1000){alert("Максимум 1000 подписок.");return}
+  if(i<0)data.subscriptions.push(s);else data.subscriptions[i]=s;
+  if(save())subscriptionDialog.close();else data=JSON.parse(previous);
+ };
+ function deleteSubscription(s){
+  if(!confirm(`Удалить подписку «${s.name}»?`))return;
+  const previous=JSON.stringify(data);
+  data.subscriptions=data.subscriptions.filter(item=>item.id!==s.id);
+  if(!save())data=JSON.parse(previous);
+ }
+ function nextSubscription(s){
+  const now=today(),start=new Date(s.date+"T12:00:00");
+  const firstMonth=Math.max(now.getFullYear()*12+now.getMonth(),start.getFullYear()*12+start.getMonth());
+  for(let offset=0;offset<=12;offset++){
+   const index=firstMonth+offset,y=Math.floor(index/12),m=index%12,d=subscriptionOccurrence(s,y,m);
+   if(d&&dayDiff(d,now)>=0)return d;
+  }
+  return null;
+ }
+ function showSubscriptions(){
+  const root=$("subscriptions");root.replaceChildren();
+  if(!data.subscriptions.length){root.append(node("div","Подписок пока нет.","empty"));return}
+  for(const s of data.subscriptions){
+   const item=node("div",undefined,"item"),left=node("div"),actions=node("div",undefined,"actions"),next=nextSubscription(s);
+   left.append(node("strong",s.name),node("p",money(s.amount)+" · "+(s.interval==="monthly"?"каждый месяц":"каждый год")+" · ближайшая дата: "+(next?next.toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"}):"—"),"note"));
+   actions.append(btn("Изменить",()=>editSubscription(s)),btn("Удалить",()=>deleteSubscription(s),"danger"));
+   item.append(left,actions);root.append(item);
+  }
+ }
  const originalTypes=["monthly","open"];
  const modal=$("editor"),form=$("creditForm"),monthlyFields=$("monthlyFields");
  let draft=[];
@@ -682,7 +780,7 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
  }
  $("next").textContent=upcoming.length?upcoming[0].d.toLocaleDateString("ru-RU",{day:"numeric",month:"short"}):"—";
  $("nextLabel").textContent=upcoming.length?upcoming[0].c.name+(upcoming[0].kind==="grace"?" · льготная цель":""):"Нет ближайших платежей";
- showCredits();renderSchedule();renderAlerts();renderForecast();
+ showCredits();showSubscriptions();renderSchedule();renderAlerts();renderForecast();
 }
  const select=$("month"),now=today();
  for(let i=-3;i<24;i++){
@@ -704,11 +802,11 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
    try{
      if(file.size>2e6)throw Error("Файл слишком большой");
      const incoming=validate(JSON.parse(await file.text()));
-     if(confirm("Импорт заменит все текущие записи, график и историю погашений. Если они тебе нужны, сначала сделай экспорт JSON. Продолжить?")){
+     if(confirm("Импорт заменит все текущие записи, подписки, график и историю погашений. Если они тебе нужны, сначала сделай экспорт JSON. Продолжить?")){
        const old=data,wasLocked=storageError;
        data=incoming;storageError=false;
        if(save()){
-         alert("Импорт завершён: "+incoming.credits.length+" обязательств. Данные сохранены только в этом браузере.");
+         alert("Импорт завершён: "+incoming.credits.length+" обязательств, "+incoming.subscriptions.length+" подписок. Данные сохранены только в этом браузере.");
        } else {
          data=old;storageError=wasLocked;
        }
@@ -724,11 +822,11 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
  let count=0;
  for(let i=0;i<12;i++){
   const d=new Date(now.getFullYear(),now.getMonth()+i,1);
-  for(const row of monthRows(d.getFullYear(),d.getMonth())){
-   if(row.kind==="estimate"||data.paid[row.key]||dayDiff(row.d,now)<0)continue;
+  for(const row of calendarRows(d.getFullYear(),d.getMonth())){
+   if(row.kind==="estimate"||(row.kind!=="subscription"&&data.paid[row.key])||dayDiff(row.d,now)<0)continue;
    const next=new Date(row.d.getFullYear(),row.d.getMonth(),row.d.getDate()+1);
-   const title=(row.kind==="grace"?"Льготная цель: ":"Платёж: ")+row.c.name;
-   lines.push("BEGIN:VEVENT","UID:"+row.key.replace(/[^a-zA-Z0-9-]/g,"-")+"@moi-finansy.local","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+calDate(row.d),"DTEND;VALUE=DATE:"+calDate(next),"SUMMARY:"+icsEscape(title),"DESCRIPTION:"+icsEscape(kindText(row.kind)+": "+money(row.amount)));
+   const title=(row.kind==="subscription"?"Подписка (план): ":row.kind==="grace"?"Льготная цель: ":"Платёж: ")+row.c.name;
+   lines.push("BEGIN:VEVENT","UID:"+row.key.replace(/[^a-zA-Z0-9-]/g,"-")+"@moi-finansy.local","DTSTAMP:"+stamp,"DTSTART;VALUE=DATE:"+calDate(row.d),"DTEND;VALUE=DATE:"+calDate(next),"SUMMARY:"+icsEscape(title),"DESCRIPTION:"+icsEscape((row.kind==="subscription"?"Планируемое списание":kindText(row.kind))+": "+money(row.amount)));
    for(const days of [3,1])lines.push("BEGIN:VALARM","ACTION:DISPLAY","TRIGGER:-P"+days+"D","DESCRIPTION:"+icsEscape(title),"END:VALARM");
    lines.push("END:VEVENT");count++;
   }
@@ -740,22 +838,23 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
 ;(function attachCalendar(){
  const first=today();let month=new Date(first.getFullYear(),first.getMonth(),1),selected=first.getDate();
  function draw(){
-  const y=month.getFullYear(),m=month.getMonth(),now=today(),rows=monthRows(y,m),map=new Map();
+  const y=month.getFullYear(),m=month.getMonth(),now=today(),rows=calendarRows(y,m),map=new Map();
   $("calMonth").textContent=month.toLocaleDateString("ru-RU",{month:"long",year:"numeric"});
   for(const item of rows){const d=item.d.getDate();if(!map.has(d))map.set(d,[]);map.get(d).push(item)}
   const grid=$("calCells");grid.replaceChildren();
   for(let i=0;i<(new Date(y,m,1).getDay()+6)%7;i++)grid.append(node("div",undefined,"cal-blank"));
   for(let day=1;day<=new Date(y,m+1,0).getDate();day++){
-   const items=map.get(day)||[],active=items.filter(r=>r.kind!=="estimate"),pending=active.filter(r=>!data.paid[r.key]);
+   const items=map.get(day)||[],active=items.filter(r=>r.kind!=="estimate"&&r.kind!=="subscription"),pending=active.filter(r=>!data.paid[r.key]),subscriptions=items.filter(r=>r.kind==="subscription");
    const d=new Date(y,m,day),diff=dayDiff(d,now),amount=sumRequired(items),goal=items.filter(r=>r.kind==="grace").reduce((s,r)=>s+r.amount,0);
    const cell=node("button",undefined,"cal-date");cell.type="button";cell.setAttribute("aria-pressed",String(day===selected));
-   cell.setAttribute("aria-label",d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+" · "+items.length+" событий");
+   cell.setAttribute("aria-label",d.toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+" · "+items.length+" событий"+(subscriptions.length?", подписки: "+subscriptions.length:""));
    if(day===selected)cell.classList.add("selected");
    if(day===now.getDate()&&m===now.getMonth()&&y===now.getFullYear())cell.classList.add("today");
    cell.append(node("span",String(day),"day-num"));
    if(items.length){
-    if(pending.length)cell.classList.add(diff<0?"late":diff<=3?"soon":"future");else cell.classList.add("paid");
-    cell.append(node("span",amount?money(amount):goal?"Цель "+money(goal):"Прогноз","day-price"),node("span",undefined,"day-dot"));
+    if(pending.length)cell.classList.add(diff<0?"late":diff<=3?"soon":"future");else if(active.length)cell.classList.add("paid");else if(subscriptions.length)cell.classList.add("subscription-only");
+    cell.append(node("span",amount?money(amount):goal?"Цель "+money(goal):subscriptions.length?"Подписка":"Прогноз","day-price"),node("span",undefined,"day-dot"));
+    if(subscriptions.length&&active.length)cell.append(node("span",undefined,"day-dot sub-dot"));
    }
    cell.onclick=()=>{selected=day;draw()};grid.append(cell);
   }
@@ -766,24 +865,27 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
   if(!selectedItems.length)details.append(node("p","На эту дату платежей нет."));
   for(const row of selectedItems){
    const {c,key,kind,amount}=row,done=!!data.paid[key],entry=node("div",undefined,"calendar-entry"),left=node("div");
-   left.append(node("strong",c.name),node("p",money(amount)+" · "+kindText(kind)+(done?" · отмечено":"")));
-   if(kind!=="estimate")entry.append(left,btn(done?"✓ Выполнено":kind==="grace"?"Отметить цель":"Отметить оплату",()=>{
+   left.append(node("strong",c.name),node("p",money(amount)+" · "+(kind==="subscription"?"Подписка, планируемое списание":kindText(kind))+(kind!=="subscription"&&done?" · отмечено":"")));
+   if(kind==="subscription")entry.append(left,node("span","План","kind-name"));
+   else if(kind!=="estimate")entry.append(left,btn(done?"✓ Выполнено":kind==="grace"?"Отметить цель":"Отметить оплату",()=>{
     const old=data.paid[key];data.paid[key]=!old;if(!save())data.paid[key]=old;
    },done?"primary":""));
    else entry.append(left,node("span","Прогноз","kind-name"));
    details.append(entry);
   }
-  const totals=$("calMonthStats");totals.replaceChildren();totals.append(node("h3","Итоги месяца"));
+  const totals=$("calMonthStats");totals.replaceChildren();totals.append(node("h3","Платежи по долгам"));
   const planned=sumRequired(rows),paid=sumMarked(rows);
   for(const [name,value] of [["По графику",planned],["Отмечено оплачено",paid],["Без отметки",planned-paid]]){
    const line=node("div",undefined,"calendar-sum");line.append(node("span",name),node("strong",money(value)));totals.append(line);
   }
   const progress=node("div",undefined,"progress"),bar=node("div");bar.style.width=(planned?Math.round(paid/planned*100):0)+"%";progress.append(bar);totals.append(progress);
-  totals.append(node("p","Бессрочные долги здесь не показываются."));
+  const subscriptionTotal=rows.filter(r=>r.kind==="subscription").reduce((sum,r)=>sum+r.amount,0);
+  const subscriptionLine=node("div",undefined,"calendar-sum");subscriptionLine.append(node("span","Подписки (план)"),node("strong",money(subscriptionTotal)));totals.append(subscriptionLine);
+  totals.append(node("p","Подписки показаны отдельно и не входят в суммы долгов. Бессрочные долги здесь не показываются."));
   overviewYear=month.getFullYear();drawYear();
  }
  function change(n){
-  month=new Date(month.getFullYear(),month.getMonth()+n,1);const d=today(),rows=monthRows(month.getFullYear(),month.getMonth());
+  month=new Date(month.getFullYear(),month.getMonth()+n,1);const d=today(),rows=calendarRows(month.getFullYear(),month.getMonth());
   selected=d.getMonth()===month.getMonth()&&d.getFullYear()===month.getFullYear()?d.getDate():(rows[0]?.d.getDate()||1);
   draw();
  }
@@ -796,7 +898,7 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
     const root=$("yearTiles");root.replaceChildren();
     const now=today();
     for(let m=0;m<12;m++){
-      const rows=monthRows(overviewYear,m);
+      const rows=calendarRows(overviewYear,m);
       const amount=sumRequired(rows);
       const paidRows=rows.filter(r=>obligated(r)&&data.paid[r.key]);
       const paid=paidRows.reduce((s,r)=>s+r.amount,0);
@@ -810,10 +912,10 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
       if(isOverdue)el.classList.add("overdue");
       el.setAttribute("aria-pressed",String(active));
       const name=new Date(overviewYear,m,1).toLocaleDateString("ru-RU",{month:"long"});
-      el.setAttribute("aria-label",name+" "+overviewYear+": "+(rows.length?rows.length+" платежей на "+money(amount):"нет платежей"));
+      el.setAttribute("aria-label",name+" "+overviewYear+": "+(rows.length?rows.length+" событий, платежи по долгам "+money(amount):"нет событий"));
       const head=node("span",undefined,"year-tile-head");
       head.append(node("span",name,"year-tile-name"),node("span",undefined,"year-dot"));
-      const value=node("strong",rows.length?(amount?money(amount):"Без обязательных"):"Нет событий","year-amount");
+      const value=node("strong",rows.length?(amount?money(amount):rows.some(r=>r.kind==="subscription")?"Подписки":"Без обязательных"):"Нет событий","year-amount");
       const bottom=node("span",undefined,"year-tile-bottom");
       bottom.append(node("span",rows.length?rows.length+" событий":"Свободно"),node("span",amount?"Осталось "+money(notMarked):""));
       const track=node("span",undefined,"year-progress"),fill=node("span");
@@ -821,7 +923,7 @@ body{background:radial-gradient(ellipse at 90% -8%,rgba(19,84,75,.25),transparen
       el.append(head,value,bottom,track);
       el.onclick=()=>{
         month=new Date(overviewYear,m,1);
-        const current=today(),monthly=monthRows(overviewYear,m);
+        const current=today(),monthly=calendarRows(overviewYear,m);
         selected=current.getFullYear()===overviewYear&&current.getMonth()===m?current.getDate():(monthly[0]?.d.getDate()||1);
         draw();
         $("calMonth").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"center"});
